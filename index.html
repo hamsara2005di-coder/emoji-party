@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Emoji Party 💃🎶</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-size: 100px;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff0080, #ff8c00, #40e0d0);
+      background-size: 600% 600%;
+      animation: bgAnimation 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .emoji {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    /* أنماط الرقص */
+    .dance1 {
+      animation: dance1 0.6s infinite alternate;
+    }
+    @keyframes dance1 {
+      from { transform: translateX(-30px) rotate(-15deg); }
+      to { transform: translateX(30px) rotate(15deg); }
+    }
+
+    .dance2 {
+      animation: dance2 0.4s infinite alternate;
+    }
+    @keyframes dance2 {
+      from { transform: translateY(-20px) scale(1.1); }
+      to { transform: translateY(20px) scale(0.9); }
+    }
+
+    .dance3 {
+      animation: dance3 0.5s infinite alternate;
+    }
+    @keyframes dance3 {
+      from { transform: rotate(-30deg) scale(1.2); }
+      to { transform: rotate(30deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji dance1" id="emoji">💃</div>
+
+  <!-- موسيقى خلفية -->
+  <audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const emoji = document.getElementById("emoji");
+    const dances = ["dance1", "dance2", "dance3"];
+    let current = 0;
+
+    emoji.addEventListener("click", () => {
+      emoji.classList.remove(dances[current]);
+      current = (current + 1) % dances.length;
+      emoji.classList.add(dances[current]);
+
+      // غيّر الإيموجي كل مرة
+      const emojis = ["💃", "🕺", "🤸", "🪩", "🎉"];
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    });
+  </script>
+</body>
+</html>
